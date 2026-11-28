@@ -2,7 +2,6 @@
 -- Keep original modules separate from fork-specific compatibility.
 
 -- Native bootstrap loads util.lua before the original dispatch modules.
-include( "hl2sb/compat/core_modules.lua" )
 include( "util/sql.lua" )
 include( "drive/drive_base.lua" )
 include( "drive/drive_noclip.lua" )
@@ -10,7 +9,7 @@ include( "gmsave.lua" )
 
 if ( CLIENT and surface and vgui ) then
 
-	include( "hl2sb/compat/client.lua" )
+	include( "extensions/client/panel.lua" )
 	include( "derma/init.lua" )
 	include( "skins/default.lua" )
 	include( "vgui_base.lua" )
