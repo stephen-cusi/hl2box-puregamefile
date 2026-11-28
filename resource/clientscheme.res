@@ -379,6 +379,16 @@ Scheme
 				"weight"		"0"
 			}
 		}
+		// IME language codes use fixed-size glyphs in compact text entries.
+		"TextEntry.IMEIndicatorFont"
+		{
+			"1"
+			{
+				"name"		"Verdana"
+				"tall"		"11"
+				"weight"	"0"
+			}
+		}
 		"DefaultVerySmall"
 		{
 			"1"
