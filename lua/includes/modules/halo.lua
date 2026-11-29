@@ -125,8 +125,23 @@ function Render( entry )
 			render.SetMaterial( mat_Sub )
 		end
 
+		-- The viewmodel occupies the first tenth of the scene depth buffer.
+		-- A highlighted mirror can otherwise outline a hole cut by the weapon.
+		local firstKey, firstEnt = next( entry.Ents )
+		local protectViewmodel = !entry.IgnoreZ && IsValid( firstEnt )
+			&& firstEnt:GetClass() == "func_reflective_glass" && next( entry.Ents, firstKey ) == nil
+		if ( protectViewmodel ) then
+			render.DepthRange( 0.101, 0.101 )
+			render.OverrideDepthEnable( true, false )
+		end
+
 		for i = 0, entry.DrawPasses do
 			render.DrawScreenQuad()
+		end
+
+		if ( protectViewmodel ) then
+			render.OverrideDepthEnable( false, false )
+			render.DepthRange( 0, 1 )
 		end
 
 	render.SetStencilEnable( false )
