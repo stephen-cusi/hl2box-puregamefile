@@ -55,7 +55,7 @@ function TOOL:RightClick( trace )
 	if ( !IsValid( ent ) ) then return false end -- The entity is valid and isn't worldspawn
 	if ( CLIENT ) then return true end
 
-	self:GetOwner():ConCommand( "material_override " .. ent:GetMaterial() )
+	self:GetOwner():RunConsoleCommand( "material_override", ent:GetMaterial() )
 
 	return true
 
@@ -136,10 +136,10 @@ function TOOL.BuildCPanel( CPanel )
 	local materials = {}
 	local seen = {}
 	for id, str in ipairs( list.Get( "OverrideMaterials" ) ) do
-	    if ( !seen[ str ] ) then
-	        seen[ str ] = true
-	        table.insert( materials, str )
-	    end
+		if ( !seen[ str ] ) then
+			seen[ str ] = true
+			table.insert( materials, str )
+		end
 	end
 
 	local matlist = CPanel:MatSelect( "material_override", materials, true, 0.25, 0.25 )

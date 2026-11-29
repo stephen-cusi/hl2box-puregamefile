@@ -261,6 +261,13 @@ function meta:HasGodMode()
 
 end
 
+-- Horrible temporary hack for MacOS
+if ( SERVER and !meta.RunConsoleCommand ) then
+	function meta:RunConsoleCommand( cmd, ... )
+		return self:ConCommand( cmd .. " " .. table.concat( {...}, " " ) )
+	end
+end
+
 -- These are totally in the wrong place.
 function player.GetByAccountID( ID )
 	for _, pl in player.Iterator() do

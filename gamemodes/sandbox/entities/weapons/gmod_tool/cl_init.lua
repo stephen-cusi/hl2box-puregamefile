@@ -11,33 +11,6 @@ end, "gmod_toolmode_panel" )
 include( "shared.lua" )
 include( "cl_viewscreen.lua" )
 
---[[---------------------------------------------------------
-	HL2SB port adaptation (2026-10-16): who calls SWEP:RenderScreen().
-
-	In GMod this is an ENGINE -> Lua WEAPON callback, not a Lua call:
-	the name "RenderScreen" sits in the weapon-callback name table
-	inside lua_shared.dll next to PrimaryAttack / SecondaryAttack /
-	Reload / ViewModelDrawn / TranslateFOV (bin/win64/lua_shared.dll,
-	string table @0x18cb80), and the client DLL invokes it from the
-	weapon/viewmodel draw path.  This fork has no such dispatch.
-
-	The equivalent point this fork DOES dispatch every frame before the
-	first-person viewmodel is drawn is the SWEP method chained off
-	GM:PreDrawViewModel (gamemodes/deathmatch/gamemode/cl_init.lua,
-	engine dispatch in game/client/viewrender.cpp):
-	    GM:PreDrawViewModel( vm, ply, wep, flags ) -> wep:PreDrawViewModel(...)
-	Returning nothing does not suppress the viewmodel draw.
-
-	Drawing the screen target here (rather than in PostDrawViewModel)
-	keeps it same-frame instead of one frame stale.
------------------------------------------------------------]]
-function SWEP:PreDrawViewModel( vm, wep, ply, flags )
-
-	if ( !self.RenderScreen ) then return end
-	self:RenderScreen()
-
-end
-
 SWEP.Slot			= 5
 SWEP.SlotPos		= 6
 SWEP.DrawAmmo		= false
@@ -109,13 +82,13 @@ function SWEP:DrawHUD()
 	TextTable.font = "GModToolName"
 	TextTable.color = Color( 240, 240, 240, 255 )
 	TextTable.pos = { x, y }
-	TextTable.text = language.GetPhrase( "tool." .. mode .. ".name" )
+	TextTable.text = "#tool." .. mode .. ".name"
 	w, h = draw.TextShadow( TextTable, 2 )
 	y = y + h
 
 	TextTable.font = "GModToolSubtitle"
 	TextTable.pos = { x, y }
-	TextTable.text = language.GetPhrase( "tool." .. mode .. ".desc" )
+	TextTable.text = "#tool." .. mode .. ".desc"
 	w, h = draw.TextShadow( TextTable, 1 )
 	y = y + h + 8
 
@@ -133,7 +106,7 @@ function SWEP:DrawHUD()
 
 	if ( !toolObject.Information ) then
 		TextTable.pos = { x + self.InfoBoxHeight, y }
-		TextTable.text = language.GetPhrase( toolObject:GetHelpText() )
+		TextTable.text = toolObject:GetHelpText()
 		w, h = draw.TextShadow( TextTable, 1 )
 
 		surface.SetDrawColor( 255, 255, 255, 255 )
@@ -159,7 +132,7 @@ function SWEP:DrawHUD()
 		local txt = "#tool." .. mode .. "." .. name
 		if ( name == "info" ) then txt = toolObject:GetHelpText() end
 
-		TextTable.text = language.GetPhrase( txt )
+		TextTable.text = txt
 		TextTable.pos = { x + 21, y + h2 }
 
 		w, h = draw.TextShadow( TextTable, 1 )
