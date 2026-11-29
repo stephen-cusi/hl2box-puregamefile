@@ -131,4 +131,6 @@ game_sounds_manifest
 	"precache_file"		"scripts/npc_sounds_alyx_episodic2.txt"
 	"precache_file"		"scripts/npc_sounds_turret_episodic2.txt"
 	// "precache_file"		"scripts/game_sounds_mmod.txt"  // disabled: MMOD weapon addon moved to D:\srceng\_weapon_backup\ (not game-loaded)
+	// Keep existing definitions when Half-Life: Source reuses a sound name.
+	"precache_file"		"scripts/sounds/hl1_game_sounds.txt"
 }
