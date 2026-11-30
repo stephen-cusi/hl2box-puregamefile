@@ -187,8 +187,8 @@ function GM:PlayerNoClip( pl, on )
 	-- Don't allow if player is in vehicle
 	if ( !IsValid( pl ) || pl:InVehicle() || !pl:Alive() ) then return false end
 
-	-- In HL2SB, honor the Sandbox noclip setting in singleplayer too.
-	if ( !on ) then return true end
+	-- Always allow to turn off noclip, and in single player
+	if ( !on || game.SinglePlayer() ) then return true end
 
 	return GetConVarNumber( "sbox_noclip" ) > 0
 
