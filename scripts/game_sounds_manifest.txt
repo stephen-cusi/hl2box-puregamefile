@@ -133,4 +133,7 @@ game_sounds_manifest
 	// "precache_file"		"scripts/game_sounds_mmod.txt"  // disabled: MMOD weapon addon moved to D:\srceng\_weapon_backup\ (not game-loaded)
 	// Keep existing definitions when Half-Life: Source reuses a sound name.
 	"precache_file"		"scripts/sounds/hl1_game_sounds.txt"
+	// Lost Coast ambient sounds and named dialogue from the mounted GMod content.
+	"precache_file"		"scripts/sounds/level_sounds_lostcoast.txt"
+	"precache_file"		"scripts/sounds/level_voices_lostcoast.txt"
 }
