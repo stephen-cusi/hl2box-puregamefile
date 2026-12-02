@@ -265,6 +265,27 @@ function GM:OnSpawnMenuClose()
 
 end
 
+-- SDL reports a mouse release as well as a finger release for a touch tap.
+-- Open after VGUI has processed that click, so it cannot dismiss the new menu.
+local touchSpawnMenuShouldOpen = false
+local touchSpawnMenuHook = "HL2SBTouchSpawnMenu"
+
+concommand.Add( "+hl2sb_touch_spawnmenu", function()
+	touchSpawnMenuShouldOpen = IsValid( g_SpawnMenu ) and not g_SpawnMenu:IsVisible()
+end, nil, "Begin opening the spawn menu from a touch button", FCVAR_DONTRECORD )
+
+concommand.Add( "-hl2sb_touch_spawnmenu", function()
+	local shouldOpen = touchSpawnMenuShouldOpen
+	touchSpawnMenuShouldOpen = false
+	if ( not shouldOpen ) then return end
+
+	hook.Add( "PostRenderVGUI", touchSpawnMenuHook, function()
+		hook.Remove( "PostRenderVGUI", touchSpawnMenuHook )
+		if ( gui.IsGameUIVisible() or not IsValid( g_SpawnMenu ) or g_SpawnMenu:IsVisible() ) then return end
+		hook.Run( "OnSpawnMenuOpen" )
+	end )
+end, nil, "Open the spawn menu after releasing the touch button", FCVAR_DONTRECORD )
+
 --[[---------------------------------------------------------
 	Name: HOOK SpawnMenuKeyboardFocusOn
 		Called when text entry needs keyboard focus
