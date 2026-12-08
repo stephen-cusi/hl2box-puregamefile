@@ -233,6 +233,26 @@
 		"command"		"TestMicrophone"
 		"Default"		"0"
 	}
+	"SteamVoiceSettings"
+	{
+		"ControlName"		"Button"
+		"fieldName"		"SteamVoiceSettings"
+		"xpos"		"246"
+		"ypos"		"176"
+		"wide"		"160"
+		"tall"		"24"
+		"autoResize"		"0"
+		"pinCorner"		"0"
+		"visible"		"1"
+		"enabled"		"1"
+		"tabPosition"		"4"
+		"labelText"		"#GameUI_SteamVoiceSettings"
+		"textAlignment"		"west"
+		"dulltext"		"0"
+		"brighttext"		"0"
+		"command"		"SteamVoiceSettings"
+		"Default"		"0"
+	}
 	"MilesVoiceLabel"
 	{
 		"ControlName"		"Label"
@@ -243,7 +263,7 @@
 		"tall"			"48"
 		"autoResize"		"0"
 		"pinCorner"		"0"
-		"visible"		"1"
+		"visible"		"0" // GMOD: We don't use miles
 		"enabled"		"1"
 		"tabPosition"		"0"
 		"labelText"		"#GameUI_Miles_Voice"
